@@ -20,7 +20,12 @@ class TextMemorizationApp {
             button.addEventListener('click', () => {
                 buttons.forEach(btn => btn.classList.remove('active'));
                 button.classList.add('active');
-                this.updateDisplay();
+                // After finishing a poem, choosing a prompt starts it over
+                if (document.body.classList.contains('is-complete')) {
+                    this.resetState();
+                } else {
+                    this.updateDisplay();
+                }
                 this.displayArea.focus(); // Return focus to display area after toggle
             });
         });
@@ -214,6 +219,9 @@ class TextMemorizationApp {
         this.currentIndex = 0;
         this.skipUntypable();
         this.setPageState('');
+        if (this.voice && !this.voice.listening) {
+            this.voice.setStatus(''); // clear a leftover "Well done!"
+        }
         this.updateDisplay();
         this.displayArea.focus();
     }
