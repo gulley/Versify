@@ -1,72 +1,54 @@
 #!/usr/bin/env node
 
+// Regenerates poems/list.json: one entry of metadata per poem, so the
+// index page can show every card from a single request.
+
 const fs = require('fs');
 const path = require('path');
+const PoemParser = require('../PoemParser.js');
 
-const POEMS_DIR = 'poems';
+const POEMS_DIR = path.join(__dirname, '..', 'poems');
 const OUTPUT_FILE = path.join(POEMS_DIR, 'list.json');
 
-function getPoemMetadata(filePath) {
-    try {
-        const content = fs.readFileSync(filePath, 'utf8');
-        const lines = content.split('\n');
-        
-        const title = lines[0]?.trim() || '';
-        const attribution = lines[1]?.trim() || '';
-        
-        // Validate format: title, attribution, blank line
-        if (!title || !attribution || lines[2]?.trim() !== '') {
-            console.warn(`Warning: ${path.basename(filePath)} doesn't follow expected format (title, attribution, blank line)`);
-            return { title: title || path.basename(filePath, '.txt'), attribution, valid: false };
-        }
-        
-        return { title, attribution, valid: true };
-    } catch (error) {
-        console.error(`Error reading ${filePath}:`, error.message);
-        return null;
-    }
-}
-
 function generatePoemList() {
-    try {
-        // Get all .txt files in poems directory
-        const files = fs.readdirSync(POEMS_DIR)
-            .filter(file => file.endsWith('.txt'))
-            .filter(file => !file.startsWith('_')) // Exclude files like _testing.txt
-            .sort();
+    const files = fs.readdirSync(POEMS_DIR)
+        .filter(file => file.endsWith('.txt'))
+        .filter(file => !file.startsWith('_')); // Exclude files like _testing.txt
 
-        console.log(`Found ${files.length} poem files`);
+    console.log(`Found ${files.length} poem files`);
 
-        // Validate and collect metadata
-        const poemData = [];
-        for (const file of files) {
-            const filePath = path.join(POEMS_DIR, file);
-            const metadata = getPoemMetadata(filePath);
-            if (metadata) {
-                poemData.push({ filename: file, ...metadata });
-            }
+    const poems = [];
+    let invalidCount = 0;
+
+    for (const file of files) {
+        const text = fs.readFileSync(path.join(POEMS_DIR, file), 'utf8');
+
+        const { isValid, errors } = PoemParser.validate(text);
+        if (!isValid) {
+            invalidCount++;
+            console.warn(`Warning: ${file}: ${errors.join('; ')}`);
         }
 
-        // Sort by title for better organization
-        poemData.sort((a, b) => a.title.localeCompare(b.title));
-
-        // Generate list.json with just filenames (preserving current app compatibility)
-        const poemList = poemData.map(poem => poem.filename);
-
-        // Write the updated list
-        fs.writeFileSync(OUTPUT_FILE, JSON.stringify(poemList, null, 2));
-
-        console.log(`✅ Generated ${OUTPUT_FILE} with ${poemList.length} poems`);
-        console.log(`📝 Invalid format files: ${poemData.filter(p => !p.valid).length}`);
-
-        return poemList;
-    } catch (error) {
-        console.error('Error generating poem list:', error.message);
-        process.exit(1);
+        try {
+            const { filename, title, author, lineCount, preview } = PoemParser.parse(text, file);
+            poems.push({ filename, title, author, lineCount, preview });
+        } catch (error) {
+            console.error(`Skipping ${file}: ${error.message}`);
+        }
     }
+
+    poems.sort((a, b) => a.title.localeCompare(b.title));
+
+    fs.writeFileSync(OUTPUT_FILE, JSON.stringify(poems, null, 2) + '\n');
+
+    console.log(`Generated ${path.relative(process.cwd(), OUTPUT_FILE)} with ${poems.length} poems`);
+    if (invalidCount > 0) {
+        console.log(`${invalidCount} file(s) don't follow the expected format`);
+    }
+
+    return poems;
 }
 
-// Run if called directly
 if (require.main === module) {
     generatePoemList();
 }

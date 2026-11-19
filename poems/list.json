@@ -1,45 +1,303 @@
 [
-  "1805.txt",
-  "A Brief for the Defense.txt",
-  "A Poison Tree.txt",
-  "All The Hemispheres.txt",
-  "All's All.txt",
-  "An Irish Airman Foresees His Death.txt",
-  "Christmas Prayer.txt",
-  "Crazy Jane Talks with the Bishop.txt",
-  "Crossing the Bar.txt",
-  "Epilogue to the Tempest.txt",
-  "Gitanjali 58.txt",
-  "Henry V - St Crispin's Day Speech.txt",
-  "In Passing.txt",
-  "jabberwocky.txt",
-  "Joshua 1 Verse 9.txt",
-  "Loveliest of trees.txt",
-  "Nothing Gold Can Stay.txt",
-  "One Hour to Madness and Joy.txt",
-  "Ozymandias.txt",
-  "Prologue to Henry V.txt",
-  "Psalm 23.txt",
-  "Stopping by Woods on a Snowy Evening.txt",
-  "The Cardinal in February.txt",
-  "The Consent.txt",
-  "The Five Recollections.txt",
-  "The Gettysburg Address.txt",
-  "The Greek Alphabet.txt",
-  "The Lake Isle of Innisfree.txt",
-  "The New Colossus.txt",
-  "The Owl and the Pussy-Cat.txt",
-  "The Peace of Wild Things.txt",
-  "The Road Not Taken.txt",
-  "The Second Coming.txt",
-  "The Shortest Day.txt",
-  "The Snow Man.txt",
-  "The Walrus and the Carpenter.txt",
-  "The Windhover.txt",
-  "The World is Too Much With Us.txt",
-  "The Zodiac.txt",
-  "When Earth's Last Picture Is Painted.txt",
-  "Among the Trees.txt",
-  "White Eyes.txt",
-  "winter.txt"
+  {
+    "filename": "1805.txt",
+    "title": "1805",
+    "author": "by Robert Graves",
+    "lineCount": 30,
+    "preview": "At Viscount Nelson's lavish funeral,\nWhile the mob milled and yelled about St Paul's,\nA General chatted with an Admiral:"
+  },
+  {
+    "filename": "A Brief for the Defense.txt",
+    "title": "A Brief for the Defense",
+    "author": "by Jack Gilbert",
+    "lineCount": 30,
+    "preview": "Sorrow everywhere. Slaughter everywhere. If babies\nare not starving someplace, they are starving\nsomewhere else. With flies in their nostrils."
+  },
+  {
+    "filename": "A Poison Tree.txt",
+    "title": "A Poison Tree",
+    "author": "by William Blake",
+    "lineCount": 16,
+    "preview": "I was angry with my friend:\nI told my wrath, my wrath did end.\nI was angry with my foe:"
+  },
+  {
+    "filename": "All The Hemispheres.txt",
+    "title": "All the Hemispheres",
+    "author": "by Hafiz",
+    "lineCount": 25,
+    "preview": "Leave the familiar for a while.\nLet your senses and bodies stretch out\nLike a welcomed season"
+  },
+  {
+    "filename": "All's All.txt",
+    "title": "All's All",
+    "author": "by A.R. Ammons",
+    "lineCount": 28,
+    "preview": "A construed entity too  \nlessened to syllabify;  \na mite or mote  "
+  },
+  {
+    "filename": "An Irish Airman Foresees His Death.txt",
+    "title": "An Irish Airman Foresees His Death",
+    "author": "by William Butler Yeats",
+    "lineCount": 16,
+    "preview": "I know that I shall meet my fate\nSomewhere among the clouds above;\nThose that I fight I do not hate,"
+  },
+  {
+    "filename": "Christmas Prayer.txt",
+    "title": "Christmas Prayer",
+    "author": "by Fra Giovanni",
+    "lineCount": 13,
+    "preview": "I am your friend, and my love for you goes deep.\nThere is nothing I can give you which you have not;\nBut there is much, very much, that, while I cannot give,"
+  },
+  {
+    "filename": "Crazy Jane Talks with the Bishop.txt",
+    "title": "Crazy Jane Talks with the Bishop",
+    "author": "by William Butler Yeats",
+    "lineCount": 18,
+    "preview": "I met the Bishop on the road\nAnd much said he and I.\n\"Those breasts are flat and fallen now"
+  },
+  {
+    "filename": "Crossing the Bar.txt",
+    "title": "Crossing the Bar",
+    "author": "by Alfred, Lord Tennyson",
+    "lineCount": 16,
+    "preview": "Sunset and evening star,\nAnd one clear call for me!\nAnd may there be no moaning of the bar,"
+  },
+  {
+    "filename": "Epilogue to the Tempest.txt",
+    "title": "Epilogue to the Tempest",
+    "author": "by William Shakespeare",
+    "lineCount": 20,
+    "preview": "Now my charms are all o'erthrown,\nAnd what strength I have's mine own,\nWhich is most faint. Now 'tis true"
+  },
+  {
+    "filename": "Gitanjali 58.txt",
+    "title": "Gitanjali 58",
+    "author": "by Rabindranath Tagore",
+    "lineCount": 6,
+    "preview": "Let all the strains of joy mingle in my last song - \nthe joy that makes the earth flow over in the riotous excess of the grass, \nthe joy that sets the twin brothers, life and death, dancing over the wide world, "
+  },
+  {
+    "filename": "Henry V - St Crispin's Day Speech.txt",
+    "title": "Henry V - St Crispin's Day Speech",
+    "author": "by William Shakespeare",
+    "lineCount": 49,
+    "preview": "What's he that wishes so?\nMy cousin Westmoreland? No, my fair cousin.\nIf we are marked to die, we are enough"
+  },
+  {
+    "filename": "In Passing.txt",
+    "title": "In Passing",
+    "author": "by Lisel Mueller",
+    "lineCount": 9,
+    "preview": "How swiftly the strained honey\nof afternoon light\nflows into darkness"
+  },
+  {
+    "filename": "jabberwocky.txt",
+    "title": "Jabberwocky",
+    "author": "by Lewis Carroll",
+    "lineCount": 28,
+    "preview": "'Twas brillig, and the slithy toves\nDid gyre and gimble in the wabe:\nAll mimsy were the borogoves,"
+  },
+  {
+    "filename": "Joshua 1 Verse 9.txt",
+    "title": "Joshua 1:9",
+    "author": "Christian Standard Bible",
+    "lineCount": 5,
+    "preview": "Be strong and courageous.\nDo not be afraid;\ndo not be discouraged,"
+  },
+  {
+    "filename": "Loveliest of trees.txt",
+    "title": "Loveliest of trees, the cherry now",
+    "author": "by A.E. Housman",
+    "lineCount": 12,
+    "preview": "Loveliest of trees, the cherry now\nIs hung with bloom along the bough,\nAnd stands about the woodland ride"
+  },
+  {
+    "filename": "Nothing Gold Can Stay.txt",
+    "title": "Nothing Gold Can Stay",
+    "author": "by Robert Frost",
+    "lineCount": 8,
+    "preview": "Nature's first green is gold,\nHer hardest hue to hold.\nHer early leaf's a flower;"
+  },
+  {
+    "filename": "One Hour to Madness and Joy.txt",
+    "title": "One Hour to Madness and Joy",
+    "author": "by Walt Whitman",
+    "lineCount": 28,
+    "preview": "One hour to madness and joy! O furious! O confine me not!\n(What is this that frees me so in storms?\nWhat do my shouts amid lightnings and raging winds mean?)"
+  },
+  {
+    "filename": "Ozymandias.txt",
+    "title": "Ozymandias",
+    "author": "by Percy Bysshe Shelley",
+    "lineCount": 14,
+    "preview": "I met a traveller from an antique land,\nWho said \"Two vast and trunkless legs of stone\nStand in the desert. ... Near them, on the sand,"
+  },
+  {
+    "filename": "Prologue to Henry V.txt",
+    "title": "Prologue to Henry V",
+    "author": "by William Shakespeare",
+    "lineCount": 36,
+    "preview": "O, for a muse of fire that would ascend\nThe brightest heaven of invention!\nA kingdom for a stage, princes to act,"
+  },
+  {
+    "filename": "Psalm 23.txt",
+    "title": "Psalm 23",
+    "author": "King James Version",
+    "lineCount": 11,
+    "preview": "The Lord is my shepherd; I shall not want.\nHe maketh me to lie down in green pastures:\nhe leadeth me beside the still waters."
+  },
+  {
+    "filename": "Stopping by Woods on a Snowy Evening.txt",
+    "title": "Stopping by Woods on a Snowy Evening",
+    "author": "by Robert Frost",
+    "lineCount": 16,
+    "preview": "Whose woods these are I think I know.\nHis house is in the village though;\nHe will not see me stopping here"
+  },
+  {
+    "filename": "The Cardinal in February.txt",
+    "title": "The Cardinal in February",
+    "author": "by Anne Blackwell Payne",
+    "lineCount": 8,
+    "preview": "Small and sumptuous you appear;\nA flash and suddenly you're here.\nWhat other lovely refugee"
+  },
+  {
+    "filename": "The Consent.txt",
+    "title": "The Consent",
+    "author": "by Howard Nemerov",
+    "lineCount": 14,
+    "preview": "Late in November, on a single night\nNot even near to freezing, the ginkgo trees\nThat stand along the walk drop all their leaves"
+  },
+  {
+    "filename": "The Five Recollections.txt",
+    "title": "The Five Recollections",
+    "author": "From the Upajjhatthana Sutta",
+    "lineCount": 12,
+    "preview": "I am of the nature to age.\nAging is unavoidable.\nI am of the nature to get ill."
+  },
+  {
+    "filename": "The Gettysburg Address.txt",
+    "title": "The Gettysburg Address",
+    "author": "by Abraham Lincoln",
+    "lineCount": 10,
+    "preview": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.\nNow we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure.\nWe are met on a great battle-field of that war."
+  },
+  {
+    "filename": "The Greek Alphabet.txt",
+    "title": "The Greek Alphabet",
+    "author": "the letters in order",
+    "lineCount": 24,
+    "preview": "Alpha\nBeta\nGamma"
+  },
+  {
+    "filename": "The Lake Isle of Innisfree.txt",
+    "title": "The Lake Isle of Innisfree",
+    "author": "by William Butler Yeats",
+    "lineCount": 12,
+    "preview": "I will arise and go now, and go to Innisfree,\nAnd a small cabin build there, of clay and wattles made;\nNine bean-rows will I have there, a hive for the honey-bee,"
+  },
+  {
+    "filename": "The New Colossus.txt",
+    "title": "The New Colossus",
+    "author": "by Emma Lazarus",
+    "lineCount": 14,
+    "preview": "Not like the brazen giant of Greek fame,\nWith conquering limbs astride from land to land;\nHere at our sea-washed, sunset gates shall stand"
+  },
+  {
+    "filename": "The Owl and the Pussy-Cat.txt",
+    "title": "The Owl and the Pussy-Cat",
+    "author": "by Edward Lear",
+    "lineCount": 33,
+    "preview": "The Owl and the Pussy-cat went to sea\n In a beautiful pea-green boat,\nThey took some honey, and plenty of money,"
+  },
+  {
+    "filename": "The Peace of Wild Things.txt",
+    "title": "The Peace of Wild Things",
+    "author": "by Wendell Berry",
+    "lineCount": 11,
+    "preview": "When despair for the world grows in me\nand I wake in the night at the least sound\nin fear of what my life and my children's lives may be,"
+  },
+  {
+    "filename": "The Road Not Taken.txt",
+    "title": "The Road Not Taken",
+    "author": "by Robert Frost",
+    "lineCount": 20,
+    "preview": "Two roads diverged in a yellow wood,\nAnd sorry I could not travel both\nAnd be one traveler, long I stood"
+  },
+  {
+    "filename": "The Second Coming.txt",
+    "title": "The Second Coming",
+    "author": "by William Butler Yeats",
+    "lineCount": 22,
+    "preview": "Turning and turning in the widening gyre\nThe falcon cannot hear the falconer;\nThings fall apart; the centre cannot hold;"
+  },
+  {
+    "filename": "The Shortest Day.txt",
+    "title": "The Shortest  Day",
+    "author": "by Susan Cooper",
+    "lineCount": 21,
+    "preview": "So the shortest day came and the year died\nAnd everywhere down the centuries of the snow-white world\nCame people singing, dancing,"
+  },
+  {
+    "filename": "The Snow Man.txt",
+    "title": "The Snow Man",
+    "author": "by Wallace Stevens",
+    "lineCount": 15,
+    "preview": "One must have a mind of winter\nTo regard the frost and the boughs\nOf the pine-trees crusted with snow;"
+  },
+  {
+    "filename": "The Walrus and the Carpenter.txt",
+    "title": "The Walrus and the Carpenter",
+    "author": "by Lewis Carroll",
+    "lineCount": 108,
+    "preview": "\"The sun was shining on the sea,\nShining with all his might:\nHe did his very best to make"
+  },
+  {
+    "filename": "The Windhover.txt",
+    "title": "The Windhover",
+    "author": "by Gerard Manley Hopkins",
+    "lineCount": 14,
+    "preview": "I caught this morning morning's minion, king-\n dom of daylight's dauphin, dapple-dawn-drawn Falcon, in his riding\n Of the rolling level underneath him steady air, and striding"
+  },
+  {
+    "filename": "The World is Too Much With Us.txt",
+    "title": "The World Is Too Much With Us",
+    "author": "by William Wordsworth",
+    "lineCount": 14,
+    "preview": "The world is too much with us; late and soon,\nGetting and spending we lay waste our powers;\nLittle we see in Nature that is ours;"
+  },
+  {
+    "filename": "The Zodiac.txt",
+    "title": "The Zodiac",
+    "author": "Twelve Constellations",
+    "lineCount": 12,
+    "preview": "Pisces\nAries\nTaurus"
+  },
+  {
+    "filename": "When Earth's Last Picture Is Painted.txt",
+    "title": "When Earth's Last Picture Is Painted",
+    "author": "by Rudyard Kipling",
+    "lineCount": 12,
+    "preview": "When Earth's last picture is painted and the tubes are twisted and dried,\nWhen the oldest colours have faded, and the youngest critic has died,\nWe shall rest, and faith, we shall need it - lie down for an aeon or two,"
+  },
+  {
+    "filename": "Among the Trees.txt",
+    "title": "When I Am Among the Trees",
+    "author": "by Mary Oliver",
+    "lineCount": 16,
+    "preview": "When I am among the trees,\nespecially the willows and the honey locust,\nequally the beech, the oaks and the pines,"
+  },
+  {
+    "filename": "White Eyes.txt",
+    "title": "White-Eyes",
+    "author": "by Mary Oliver",
+    "lineCount": 36,
+    "preview": "In winter\n all the singing is in\n  the tops of the trees"
+  },
+  {
+    "filename": "winter.txt",
+    "title": "Winter",
+    "author": "by William Shakespeare",
+    "lineCount": 16,
+    "preview": "When icicles hang by the wall\nAnd Dick the shepherd blows his nail\nAnd Tom bears logs into the hall"
+  }
 ]

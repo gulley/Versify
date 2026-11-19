@@ -116,7 +116,7 @@ class PoemParser {
     }
 }
 
-// Make available globally for both pages
-if (typeof window !== 'undefined') {
-    window.PoemParser = PoemParser;
+// Loaded with a <script> tag in the browser; required by scripts/update-poem-list.js in Node
+if (typeof module !== 'undefined') {
+    module.exports = PoemParser;
 }

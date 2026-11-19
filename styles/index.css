@@ -22,7 +22,8 @@ body {
 
 /* Poem Card */
 .poem-card {
-    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     height: 100%;

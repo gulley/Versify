@@ -108,54 +108,23 @@ class PoemList {
     async loadPoems() {
         this.showLoading();
         try {
-            // Load poem list
+            // list.json holds each poem's metadata (see scripts/update-poem-list.js)
             const response = await fetch('poems/list.json');
-            const poemFiles = await response.json();
+            if (!response.ok) {
+                throw new Error(`${response.status} ${response.statusText}`);
+            }
+            const poems = await response.json();
 
-            // Load metadata for each poem
-            const poemPromises = poemFiles.map(file => this.loadPoemMetadata(file));
-            this.poems = await Promise.all(poemPromises);
+            this.poems = poems.map(poem => ({
+                ...poem,
+                lastPracticed: StorageService.getLastPracticed(poem.filename)
+            }));
 
             this.filterAndRenderPoems();
         } catch (error) {
             console.error('Error loading poems:', error);
             this.showError('Error loading poems. Please try again.');
         }
-    }
-
-    async loadPoemMetadata(filename) {
-        try {
-            const response = await fetch(`poems/${filename}`);
-            const text = await response.text();
-
-            // Use centralized parser
-            const poem = PoemParser.parse(text, filename);
-
-            // Get last practiced time from localStorage
-            const lastPracticed = this.getLastPracticed(filename);
-
-            return {
-                ...poem,
-                lastPracticed
-            };
-        } catch (error) {
-            console.error(`Error loading poem ${filename}:`, error);
-            // Return fallback poem object
-            return {
-                filename,
-                title: PoemParser.getFallbackTitle(filename),
-                author: 'Unknown Author',
-                preview: '',
-                fullText: '',
-                lineCount: 0,
-                charCount: 0,
-                lastPracticed: null
-            };
-        }
-    }
-
-    getLastPracticed(filename) {
-        return StorageService.getLastPracticed(filename);
     }
 
     handleSearch(searchTerm) {
@@ -267,54 +236,25 @@ class PoemList {
             this.poemCount.textContent = `${displayCount} poem${displayCount !== 1 ? 's' : ''}`;
         }
 
-        // Render poem cards
+        // Cards are plain links, so middle-click and "open in new tab" work
         this.poemsGrid.innerHTML = poems.map(poem => this.createPoemCard(poem)).join('');
-
-        // Add click handlers
-        poems.forEach(poem => {
-            // Use CSS.escape for proper selector escaping
-            const escapedFilename = CSS.escape(poem.filename);
-            const card = document.querySelector(`[data-poem-filename="${escapedFilename}"]`);
-            if (card) {
-                card.addEventListener('click', () => this.openPoemPractice(poem));
-
-                // Add keyboard navigation
-                card.addEventListener('keydown', (event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        this.openPoemPractice(poem);
-                    }
-                });
-            }
-        });
     }
 
     createPoemCard(poem) {
-        const escapedFilename = this.escapeAttribute(poem.filename);
-        const escapedTitle = this.escapeHtml(poem.title);
-        const escapedAuthor = this.escapeHtml(poem.author);
-        const escapedPreview = this.escapeHtml(poem.preview);
+        const href = `practice.html?poem=${encodeURIComponent(poem.filename)}`;
 
         return `
-            <div class="poem-card" data-poem-filename="${escapedFilename}" tabindex="0">
+            <a class="poem-card" href="${escapeHtml(href)}">
                 <div class="poem-info">
-                    <h3 class="poem-title">${escapedTitle}</h3>
-                    <p class="poem-author">${escapedAuthor}</p>
-                    <p class="poem-preview">${escapedPreview}</p>
+                    <h3 class="poem-title">${escapeHtml(poem.title)}</h3>
+                    <p class="poem-author">${escapeHtml(poem.author)}</p>
+                    <p class="poem-preview">${escapeHtml(poem.preview)}</p>
                     <div class="poem-metadata">
                         <span class="metadata-badge">${poem.lineCount} lines</span>
                     </div>
                 </div>
-            </div>
+            </a>
         `;
-    }
-
-    openPoemPractice(poem) {
-        // Update last practiced timestamp using StorageService
-        StorageService.setLastPracticed(poem.filename);
-
-        // Navigate to practice page with poem filename as query parameter
-        window.location.href = `practice.html?poem=${encodeURIComponent(poem.filename)}`;
     }
 
     compareByAuthor(a, b, direction) {
@@ -344,16 +284,6 @@ class PoemList {
         // Split by spaces and get the last word
         const parts = match[1].trim().split(/\s+/);
         return parts[parts.length - 1].toLowerCase();
-    }
-
-    escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-    }
-
-    escapeAttribute(text) {
-        return text.replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
     showLoading() {

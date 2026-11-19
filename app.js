@@ -1,7 +1,6 @@
 class TextMemorizationApp {
     constructor() {
         this.displayArea = document.getElementById('displayArea');
-        this.hiddenInput = document.getElementById('hiddenInput');
         this.titleElement = document.getElementById('title');
         this.authorElement = document.getElementById('author');
         this.body = document.body;
@@ -10,7 +9,6 @@ class TextMemorizationApp {
         this.currentIndex = 0;
         this.isHinting = false;
         this.setupEventListeners();
-        this.loadPoemList();
         this.checkUrlParameter();
         this.updateDisplay();
         this.voice = new VoiceRecitation(this);
@@ -80,11 +78,6 @@ class TextMemorizationApp {
         });
     }
 
-    async loadPoemList() {
-        // Poem list loading removed - poems are now selected from index.html
-        // This method kept for compatibility but does nothing
-    }
-
     async loadPoem(poemFile) {
         try {
             const response = await fetch(`poems/${poemFile}`);
@@ -101,6 +94,7 @@ class TextMemorizationApp {
             this.titleElement.textContent = poem.title;
             this.authorElement.textContent = poem.author;
             this.fullText = poem.fullText;
+            StorageService.setLastPracticed(poemFile);
             this.resetState();
         } catch (error) {
             console.error('Error loading poem:', error);
@@ -108,20 +102,11 @@ class TextMemorizationApp {
             this.titleElement.textContent = 'Error Loading Poem';
             this.authorElement.textContent = `Could not load: ${poemFile}`;
             this.displayArea.innerHTML = `<div class="load-error">
-                <p><strong>Error:</strong> ${this.escapeHtml(error.message)}</p>
+                <p><strong>Error:</strong> ${escapeHtml(error.message)}</p>
                 <p>Please return to the poem list and try another poem.</p>
             </div>`;
             this.setPageState('has-error');
         }
-    }
-
-    escapeHtml(text) {
-        return text
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
     }
 
     updateDisplay() {
@@ -169,7 +154,7 @@ class TextMemorizationApp {
             if (/\p{L}/u.test(char)) {
                 result += `<span class="hidden-dot" data-index="${index}">·</span>`;
             } else {
-                result += this.escapeHtml(char);
+                result += escapeHtml(char);
             }
             index++;
         }

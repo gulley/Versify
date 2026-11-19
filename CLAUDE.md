@@ -25,10 +25,11 @@ Since this is a static web application:
   - Single source of truth for poem format parsing
   - Consistent error handling across the app
   - Validates and normalizes poem data
+- **`utils.js`**: Small shared helpers (`escapeHtml`)
 - **`StorageService.js`**: Centralized localStorage operations
   - Consistent key management with `versify_` prefix
   - Type-safe storage/retrieval with error handling
-  - Practice tracking and statistics
+  - Last-practiced timestamps and view/sort preferences
 - **`styles/`**: Modular CSS architecture
   - `base.css` - Design tokens, typography, utilities
   - `components.css` - Reusable UI components
@@ -46,8 +47,8 @@ The application is divided into two main pages:
   - Real-time search across title, author, and poem content (use `/` to focus)
   - Sort options: A→Z, Z→A, by author (last name), recently practiced, random
   - Responsive grid layout (280px minimum card width)
-  - Click card to navigate to practice page
-  - Tracks last practiced time via StorageService
+  - Cards are links to `practice.html?poem=<filename>`
+  - Shows last practiced time (recorded by the practice page when a poem loads)
   - Special character handling (e.g., apostrophes in filenames)
 
 #### Practice Page (`practice.html`)
@@ -82,9 +83,9 @@ Poem content line 2
 
 ### Data Management
 
-- **`poems/list.json`**: Auto-generated array of poem filenames that populates the dropdown selector
-- **`scripts/update-poem-list.js`**: Script that scans `poems/` directory and regenerates `list.json`
-- Poems are loaded dynamically via fetch requests
+- **`poems/list.json`**: Auto-generated array of poem metadata (`filename`, `title`, `author`, `lineCount`, `preview`). The index page renders every card from this one file.
+- **`scripts/update-poem-list.js`**: Scans `poems/`, parses and validates each file with `PoemParser.js`, and regenerates `list.json`
+- The practice page fetches the single poem it needs
 
 ### Design System
 

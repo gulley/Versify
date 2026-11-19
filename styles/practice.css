@@ -193,11 +193,6 @@ body.is-complete .back-link:hover {
 }
 
 /* Hidden Input */
-.hidden-input {
-    position: absolute;
-    left: -9999px;
-}
-
 /* Metadata */
 .metadata {
     color: var(--color-text-muted);
