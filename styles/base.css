@@ -10,38 +10,39 @@
 
 /* CSS Variables - Design Tokens */
 :root {
-    /* Colors - Clean, minimal palette */
-    --color-primary: #2c3e50;
-    --color-primary-hover: #34495e;
-    --color-primary-light: rgba(44, 62, 80, 0.08);
-    --color-primary-shadow: rgba(44, 62, 80, 0.15);
+    /* Colors - warm paper and ink */
+    --color-primary: #3a3128;            /* ink */
+    --color-primary-hover: #241e18;
+    --color-primary-light: rgba(58, 49, 40, 0.06);
+    --color-primary-shadow: rgba(58, 49, 40, 0.12);
 
-    --color-accent: #e67e22;
-    --color-accent-light: rgba(230, 126, 34, 0.1);
+    --color-accent: #8c3b2e;             /* oxblood, used sparingly */
+    --color-accent-light: rgba(140, 59, 46, 0.08);
 
-    --color-text-primary: #2c3e50;
-    --color-text-secondary: #7f8c8d;
-    --color-text-tertiary: #95a5a6;
-    --color-text-muted: #bdc3c7;
-    --color-text-light: #34495e;
+    --color-text-primary: #2e2720;
+    --color-text-secondary: #6e6255;
+    --color-text-tertiary: #8f8373;
+    --color-text-muted: #ab9f8f;
+    --color-text-light: #4a4036;
 
-    --color-bg-default: #f8f9fa;
-    --color-bg-practice: #f8f9fa;
-    --color-bg-complete: #14335e;
-    --color-bg-error: #fff5f5;
-    --color-bg-white: #ffffff;
+    --color-bg-default: #f5efe3;         /* warm page */
+    --color-bg-practice: #f5efe3;
+    --color-bg-complete: #1d2b40;        /* night ink */
+    --color-bg-error: #f8e9e4;
+    --color-bg-white: #fbf8f1;           /* lighter paper for surfaces */
 
-    --color-border: #e1e8ed;
-    --color-border-light: #ecf0f1;
-    --color-border-error: #e74c3c;
+    --color-border: #e0d5c3;
+    --color-border-light: #ebe3d5;
+    --color-border-error: #b4533f;
 
-    --color-highlight: #f39c12;
-    --color-error: #e74c3c;
-    --color-error-bg: #fff5f5;
+    --color-highlight: #ecd29a;          /* soft saffron for the next letter */
+    --color-error: #a2402f;
+    --color-error-bg: #f8e9e4;
 
     /* Typography */
-    --font-family-base: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-    --font-family-mono: monospace;
+    --font-family-display: 'EB Garamond', 'Garamond', 'Georgia', serif;
+    --font-family-base: 'Source Serif 4', 'Georgia', 'Times New Roman', serif;
+    --font-family-mono: 'Courier Prime', 'Courier New', monospace;
 
     --font-size-base: 16px;
     --font-size-small: 0.85rem;
@@ -72,9 +73,9 @@
     --radius-round: 50%;
 
     /* Shadows */
-    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 6px 16px rgba(0, 0, 0, 0.15);
+    --shadow-sm: 0 1px 2px rgba(58, 49, 40, 0.06);
+    --shadow-md: 0 4px 14px rgba(58, 49, 40, 0.08);
+    --shadow-lg: 0 8px 24px rgba(58, 49, 40, 0.12);
 
     /* Transitions */
     --transition-fast: 0.2s ease;
@@ -88,6 +89,8 @@ body {
     font-size: var(--font-size-base);
     color: var(--color-text-primary);
     line-height: 1.6;
+    background-color: var(--color-bg-default);
+    font-variant-numeric: oldstyle-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -107,6 +110,16 @@ body {
 
 .text-error {
     color: var(--color-error);
+}
+
+h1, h2, h3 {
+    font-family: var(--font-family-display);
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+::selection {
+    background-color: var(--color-highlight);
 }
 
 /* Focus Styles */

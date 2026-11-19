@@ -7,8 +7,9 @@ body {
 
 /* Poem Count */
 .poem-count {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-medium);
+    color: var(--color-text-tertiary);
+    font-size: var(--font-size-small);
+    font-style: italic;
     margin-bottom: var(--spacing-lg);
 }
 
@@ -27,11 +28,15 @@ body {
     display: flex;
     flex-direction: column;
     height: 100%;
+    background-color: var(--color-bg-white);
     border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .poem-card:hover {
-    border-color: var(--color-primary);
+    border-color: var(--color-text-muted);
+    box-shadow: var(--shadow-md);
 }
 
 .poem-card:focus {
@@ -41,8 +46,7 @@ body {
 .poem-card:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
 }
 
 .poem-info {
@@ -53,15 +57,17 @@ body {
 }
 
 .poem-title {
-    font-size: var(--font-size-large);
-    font-weight: var(--font-weight-semibold);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.2;
     color: var(--color-text-primary);
-    margin-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
     word-break: break-word;
 }
 
 .poem-author {
-    font-size: var(--font-size-medium);
+    font-family: var(--font-family-display);
+    font-size: 1.05rem;
     color: var(--color-text-secondary);
     margin-bottom: var(--spacing-md);
     font-style: italic;
@@ -69,8 +75,9 @@ body {
 
 .poem-preview {
     font-size: var(--font-size-small);
-    color: var(--color-text-secondary);
-    line-height: 1.7;
+    color: var(--color-text-tertiary);
+    line-height: 1.65;
+    white-space: pre-line;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -89,15 +96,10 @@ body {
 }
 
 .metadata-badge {
-    display: inline-block;
-    padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: var(--radius-md);
     font-size: var(--font-size-smaller);
-    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    background-color: var(--color-primary-light);
-    color: var(--color-primary);
+    letter-spacing: 0.12em;
+    color: var(--color-text-tertiary);
 }
 
 /* List View */
@@ -105,25 +107,20 @@ body {
     display: flex;
     flex-direction: column;
     gap: 0;
-    background-color: var(--color-bg-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
+    border-top: 1px solid var(--color-border);
 }
 
 .list-view .poem-card {
     height: auto;
+    background: none;
     border: none;
-    border-bottom: 1px solid var(--color-border-light);
+    border-bottom: 1px solid var(--color-border);
     border-radius: 0;
-}
-
-.list-view .poem-card:last-child {
-    border-bottom: none;
 }
 
 .list-view .poem-card:hover {
     background-color: var(--color-primary-light);
+    box-shadow: none;
 }
 
 .list-view .poem-card:focus-visible {
@@ -141,7 +138,7 @@ body {
 }
 
 .list-view .poem-title {
-    font-size: var(--font-size-base);
+    font-size: 1.2rem;
     margin-bottom: 0;
     white-space: nowrap;
     overflow: hidden;

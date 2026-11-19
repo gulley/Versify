@@ -8,9 +8,9 @@ body {
 
 /* Page Content Container */
 .page-content {
-    max-width: 900px;
+    max-width: 920px;
     margin: 0 auto;
-    padding: var(--spacing-2xl);
+    padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-2xl);
 }
 
 /* Page States */
@@ -25,10 +25,11 @@ body.has-error {
 /* Back Link */
 .back-link {
     display: inline-block;
-    margin-bottom: var(--spacing-lg);
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-medium);
-    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-tertiary);
+    font-family: var(--font-family-display);
+    font-size: 1.05rem;
+    font-style: italic;
     text-decoration: none;
     transition: color var(--transition-fast);
 }
@@ -49,32 +50,43 @@ body.is-complete .back-link:hover {
 .practice-card {
     background-color: var(--color-bg-white);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
     margin-bottom: var(--spacing-xl);
 }
 
 .practice-card-header {
-    padding: var(--spacing-xl);
-    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-lg);
+    text-align: center;
 }
 
 .poem-heading {
-    font-size: 1.5rem;
-    font-weight: var(--font-weight-semibold);
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1.15;
     color: var(--color-text-primary);
 }
 
 .poem-byline {
     margin-top: var(--spacing-xs);
-    font-size: var(--font-size-medium);
+    font-family: var(--font-family-display);
+    font-size: 1.15rem;
     font-style: italic;
     color: var(--color-text-secondary);
 }
 
+/* A short centered rule under the byline */
+.practice-card-header::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    margin: var(--spacing-lg) auto 0;
+    border-top: 1px solid var(--color-accent);
+    opacity: 0.6;
+}
+
 .practice-card-body {
-    padding: var(--spacing-xl);
+    padding: 0 var(--spacing-2xl) var(--spacing-xl);
     color: var(--color-text-primary);
 }
 
@@ -88,9 +100,14 @@ body.is-complete .back-link:hover {
 /* Controls Section */
 .controls-section {
     display: flex;
-    gap: 16px;
+    gap: var(--spacing-md);
     align-items: center;
-    margin-bottom: 16px;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: var(--font-size-small);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
 }
 
 /* Voice Recitation */
@@ -98,12 +115,12 @@ body.is-complete .back-link:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-round);
-    background-color: var(--color-bg-white);
-    color: var(--color-text-secondary);
+    background: none;
+    color: var(--color-text-tertiary);
     fill: currentColor;
     cursor: pointer;
     transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
@@ -116,8 +133,8 @@ body.is-complete .back-link:hover {
 
 .mic-btn.active {
     color: var(--color-bg-white);
-    background-color: var(--color-error);
-    border-color: var(--color-error);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
     animation: mic-pulse 1.5s ease-in-out infinite;
 }
 
@@ -126,12 +143,11 @@ body.is-complete .back-link:hover {
 }
 
 @keyframes mic-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
-    50% { box-shadow: 0 0 0 6px rgba(231, 76, 60, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(140, 59, 46, 0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(140, 59, 46, 0); }
 }
 
 .voice-status {
-    min-height: 1.2em;
     font-size: var(--font-size-small);
     color: var(--color-text-secondary);
     font-style: italic;
@@ -139,6 +155,9 @@ body.is-complete .back-link:hover {
 
 .hint-text {
     font-size: var(--font-size-small);
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     margin-left: auto;
 }
@@ -147,36 +166,32 @@ body.is-complete .back-link:hover {
 .display-area {
     position: relative;
     font-family: var(--font-family-mono);
-    white-space: pre;
+    white-space: pre-wrap;
     min-height: 200px;
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font-size: 1rem;
+    line-height: 1.7;
     overflow-x: auto;
     outline: none;
     cursor: text;
-    padding: var(--spacing-2xl);
-    background-color: var(--color-bg-white);
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-md);
-    margin-top: var(--spacing-lg);
-    transition: all var(--transition-fast);
+    padding: var(--spacing-lg) var(--spacing-lg);
+    border-left: 2px solid transparent;
+    margin-top: var(--spacing-sm);
+    transition: border-color var(--transition-fast);
 }
 
+/* A quiet margin rule shows the poem is ready for typing */
 .display-area:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px var(--color-primary-light);
-    background-color: var(--color-bg-white);
+    border-left-color: var(--color-highlight);
 }
 
 /* Character States */
 .next-char {
     background-color: var(--color-highlight);
-    display: inline;
-    padding: 0 1px;
+    border-radius: 1px;
 }
 
 .hidden-text {
-    color: rgba(0, 0, 0, 0.25);
+    color: rgba(58, 49, 40, 0.42);
 }
 
 .hidden-dot {
@@ -185,18 +200,11 @@ body.is-complete .back-link:hover {
 }
 
 .hidden-dot:hover {
-    color: rgba(0, 0, 0, 0.6);
+    color: var(--color-accent);
 }
 
 .invisible-text {
     color: rgba(0, 0, 0, 0);
-}
-
-/* Hidden Input */
-/* Metadata */
-.metadata {
-    color: var(--color-text-muted);
-    margin: 8px 0;
 }
 
 /* Responsive Design */
@@ -205,9 +213,16 @@ body.is-complete .back-link:hover {
         padding: var(--spacing-lg);
     }
 
-    .practice-card-header,
+    .practice-card-header {
+        padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-lg);
+    }
+
     .practice-card-body {
-        padding: var(--spacing-lg);
+        padding: 0 var(--spacing-lg) var(--spacing-lg);
+    }
+
+    .poem-heading {
+        font-size: 1.8rem;
     }
 
     .controls-section {
@@ -225,7 +240,7 @@ body.is-complete .back-link:hover {
     }
 
     .display-area {
-        padding: var(--spacing-lg);
-        font-size: 1rem;
+        padding: var(--spacing-lg) var(--spacing-xs);
+        font-size: 0.9rem;
     }
 }

@@ -57,10 +57,11 @@ The application is divided into two main pages:
   - Three display modes: dots (·), full text preview, or hidden
   - Hint system with Shift+Space to reveal next character
   - Click-to-jump functionality on dots
-  - Background color changes to indicate completion (gray → dark blue, via `is-complete` class)
+  - Background color changes to indicate completion (paper → night ink, via `is-complete` class)
+  - After completion, clicking any prompt button restarts the poem in that mode
   - URL parameter support for direct poem loading
   - ESC key to reset current poem
-  - Monospace font for typing area
+  - Monospace font (Courier Prime) for typing area
   - Minimal, distraction-free interface
 - **`poems/`**: Text files containing poems with standardized format
 
@@ -89,24 +90,26 @@ Poem content line 2
 
 ### Design System
 
-**Color Palette:**
-- Primary: Dark slate (`#2c3e50`) - professional, sophisticated
-- Accent: Warm orange (`#e67e22`) - highlights and emphasis
-- Background: Light gray (`#f8f9fa`) - consistent across both pages
-- Text: Graduated grays for visual hierarchy
-- Completion: Dark blue (`#14335e`, `--color-bg-complete`)
+A warm, literary look: paper and ink, serif type, no skeuomorphic textures.
 
-**Typography:**
-- Base: Roboto sans-serif for UI elements
-- Display: Monospace for poem typing area
+**Color Palette:**
+- Background: Warm paper (`#f5efe3`, `--color-bg-default`); surfaces a lighter paper (`#fbf8f1`, `--color-bg-white`)
+- Text: Warm ink (`#2e2720`) with graduated warm grays for hierarchy
+- Accent: Oxblood (`#8c3b2e`) - used sparingly (active mode underline, byline rule, dot hover)
+- Next-letter highlight: Soft saffron (`#ecd29a`, `--color-highlight`)
+- Completion: Night ink (`#1d2b40`, `--color-bg-complete`)
+
+**Typography (Google Fonts):**
+- Display: EB Garamond for headings, titles, and italic bylines
+- Base: Source Serif 4 for UI text, with old-style numerals; small labels are letter-spaced capitals
+- Typing area: Courier Prime. It must stay monospace so each dot occupies exactly the width of the letter it hides, keeping lines stable as letters are revealed. Long lines wrap (`white-space: pre-wrap`).
 - Design tokens defined in `styles/base.css`
 
 **UI Principles:**
-- Clean, minimal aesthetic
+- Quiet and minimal; the poem is the focus
 - Consistent styling across both pages
-- Card-based layouts with subtle borders
+- Hairline borders and soft shadows rather than heavy boxes
 - No unnecessary visual noise
-- Focus on content (the poems)
 
 ### Key Features
 
